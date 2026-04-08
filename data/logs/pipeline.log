@@ -1,0 +1,30 @@
+=== CUDA Vision Pipeline — Execution Log ===
+Timestamp          : 2026-04-08 17:36:21
+
+[GPU Device]
+  Name             : Tesla T4
+  Compute Cap.     : 7.5
+  Total Memory     : 14912 MB
+  SM Count         : 40
+  Max Threads/SM   : 1024
+  CUDA Driver      : 13.0
+  CUDA Runtime     : 12.8
+
+[Pipeline Config]
+  Input dir        : /content/cuda_vision_pipeline/data/input
+  Output dir       : /content/cuda_vision_pipeline/data/output
+  Upscale factor   : 2x
+  Sharpen strength : 1.3
+  Sharpen threshold: 20
+
+[Processing Summary]
+  Total images     : 2000
+  Processed OK     : 2000
+  Failed           : 0
+
+[Timing]
+  Total GPU time   : 148.432 ms
+  Wall-clock time  : 0.777897 s
+  GPU throughput   : 13474.1 img/s
+  Wall throughput  : 2571.03 img/s
+=== End of Log ===

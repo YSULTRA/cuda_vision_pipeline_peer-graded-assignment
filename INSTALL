@@ -1,0 +1,64 @@
+# Installation
+
+## Requirements
+
+- NVIDIA GPU with CUDA Compute Capability 7.5+
+- CUDA Toolkit 11.x or 12.x
+- OpenCV 4.x (headers + libs)
+- GCC 9+ with C++17 support
+- Python 3.8+ with torchvision + Pillow (dataset download only)
+
+## Google Colab (Recommended)
+
+Open `CUDA_Vision_Pipeline_FINAL.ipynb` in Colab:
+
+1. Runtime → Change runtime type → **T4 GPU**
+2. Runtime → **Run All**
+
+Cell 2 installs OpenCV, writes all source files, and compiles the binary
+automatically. No manual steps required.
+
+## Ubuntu / Debian
+
+```bash
+# 1. CUDA Toolkit — https://developer.nvidia.com/cuda-downloads
+
+# 2. OpenCV
+sudo apt-get update
+sudo apt-get install -y libopencv-dev
+
+# 3. Clone repo
+git clone https://github.com/YOUR_USERNAME/cuda_vision_pipeline.git
+cd cuda_vision_pipeline
+
+# 4. Download dataset
+pip install torch torchvision pillow
+python scripts/download_dataset.py
+
+# 5. Build
+make all
+
+# 6. Run
+bash run.sh
+```
+
+## GPU Architecture
+
+Default Makefile targets `sm_75` (T4, RTX 2080).  
+Edit `Makefile` line 4 to match your GPU:
+
+| GPU           | Flag     |
+|---------------|----------|
+| GTX 1080 Ti   | sm_61    |
+| RTX 2080      | sm_75    |
+| RTX 3090      | sm_86    |
+| A100          | sm_80    |
+| H100          | sm_90    |
+
+## Verify Installation
+
+```bash
+./bin/vision_pipeline --help   # shows usage
+ls data/logs/pipeline.log      # execution summary
+wc -l data/logs/metrics.csv    # should be 2001 (header + 2000 rows)
+```
